@@ -45,6 +45,8 @@ th { background: var(--wash); font-weight: 600; }
 .note, .tip { max-width: 720px; border-radius: 12px; padding: 12px 16px; margin: 18px 0; }
 .note { background: var(--note); }
 .tip { background: var(--amber-wash); border-left: 4px solid var(--amber); }
+.boards { max-width: 760px; border: 2px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin: 18px 0; background: var(--amber-wash); }
+.boards > :first-child { margin-top: 0; } .boards > :last-child { margin-bottom: 0; } .boards table { margin: 8px 0; }
 .note > :first-child, .tip > :first-child { margin-top: 0; } .note > :last-child, .tip > :last-child { margin-bottom: 0; }
 .photo { max-width: 720px; border: 2px dashed var(--amber); background: #FFFBF5; border-radius: 12px; padding: 14px 16px 14px 62px; margin: 18px 0; position: relative; color: var(--amber-ink); font-size: 15px; }
 .photo::before { content: ""; position: absolute; left: 16px; top: 15px; width: 32px; height: 26px;
@@ -67,7 +69,7 @@ th { background: var(--wash); font-weight: 600; }
   .print-toc { display: block !important; page-break-after: always; }
   section.level1 { page-break-before: always; } section.level1:first-of-type { page-break-before: auto; }
   h1 { border-top: 0; margin-top: 0; }
-  figure, .photo, .note, .tip, tr { break-inside: avoid; }
+  figure, .photo, .note, .tip, .boards, tr { break-inside: avoid; }
   table { break-inside: auto; }   /* long tables (parts list) may continue on the next page */
   h1, h2, h3 { break-after: avoid; }
   /* the Markdown sets a width on each picture; in print the height is capped instead, so the width must follow
@@ -75,8 +77,10 @@ th { background: var(--wash); font-weight: 600; }
   figure img { width: auto !important; height: auto !important; max-width: 62%; max-height: 95mm; }
   figure img[src*="web-"] { max-height: 125mm; }
   figure img[src*="wiring"], figure img[src*="case-"] { max-width: 100%; max-height: 120mm; }
+  figure img[src*="photo-p23"] { max-width: 100%; max-height: 120mm; }
   section.level2 { break-before: auto; }
   a { color: inherit; text-decoration: none; }
+  a[href^="http"] { color: var(--amber-ink); text-decoration: underline; text-underline-offset: 2px; }
 }
 .print-toc { display: none; }
 .print-toc ul { list-style: none; padding: 0; } .print-toc ul ul { padding-left: 18px; }
@@ -89,7 +93,7 @@ th { background: var(--wash); font-weight: 600; }
 <div class="wrap">
 <nav id="toc" aria-label="Contents">
   <a class="brand" href="../"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="#2E3138" stroke-width="7" stroke-linecap="round"/></svg>Rouse</a>
-  <p class="which">Rouse Operating Manual<br>Firmware 2.0.0</p>
+  <p class="which">Rouse Operating Manual<br>Firmware 2.1.0</p>
   <button class="menu-btn" onclick="this.parentNode.classList.toggle('open')">Contents</button>
 <ul>
 <li><a href="#meet-rouse" id="toc-meet-rouse">Meet Rouse</a>
@@ -164,10 +168,12 @@ sounds</a></li>
 <li><a href="#weather-1" id="toc-weather-1">Weather</a></li>
 <li><a href="#day-and-night" id="toc-day-and-night">Day and
 night</a></li>
+<li><a href="#tone" id="toc-tone">Tone</a></li>
 <li><a href="#hardware" id="toc-hardware">Hardware</a></li>
 <li><a href="#network" id="toc-network">Network</a></li>
 <li><a href="#web-page-pin" id="toc-web-page-pin">Web page PIN</a></li>
 <li><a href="#backup" id="toc-backup">Backup</a></li>
+<li><a href="#about-rouse" id="toc-about-rouse">About Rouse</a></li>
 </ul></li>
 <li><a href="#updating-the-firmware"
 id="toc-updating-the-firmware">Updating the firmware</a>
@@ -189,7 +195,7 @@ id="toc-specifications">Specifications</a></li>
   <svg class="cover-mark" viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="6" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="6" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="#2E3138" stroke-width="6" stroke-linecap="round"/></svg>
   <h1>Rouse Operating Manual</h1>
   <p class="subtitle">The connected bedside station</p>
-  <p class="ver">For Rouse firmware 2.0.0 · November 2026</p>
+  <p class="ver">For Rouse firmware 2.1.0 · December 2026</p>
 </header>
 <div class="print-toc"><h2>Contents</h2>
 <ul>
@@ -265,10 +271,12 @@ sounds</a></li>
 <li><a href="#weather-1" id="toc-weather-1">Weather</a></li>
 <li><a href="#day-and-night" id="toc-day-and-night">Day and
 night</a></li>
+<li><a href="#tone" id="toc-tone">Tone</a></li>
 <li><a href="#hardware" id="toc-hardware">Hardware</a></li>
 <li><a href="#network" id="toc-network">Network</a></li>
 <li><a href="#web-page-pin" id="toc-web-page-pin">Web page PIN</a></li>
 <li><a href="#backup" id="toc-backup">Backup</a></li>
+<li><a href="#about-rouse" id="toc-about-rouse">About Rouse</a></li>
 </ul></li>
 <li><a href="#updating-the-firmware"
 id="toc-updating-the-firmware">Updating the firmware</a>
@@ -528,7 +536,9 @@ change this).</li>
 again. To cancel the snooze, open the menu and tap <strong>Cancel
 snooze</strong> (on the Radio, Weather or Carousel view, tap the screen,
 then <strong>Alarms &amp; settings</strong>), hold the snooze bar, or
-(Waveshare) tap the case twice quickly.</li>
+(Waveshare) tap the case twice quickly. The web page’s
+<strong>Alarms</strong> tab shows <strong>Snoozing until …</strong> with
+a <strong>Cancel snooze</strong> button too.</li>
 </ul>
 <figure>
 <img src="img/clock-snoozing.png" style="width:60.0%"
@@ -617,9 +627,10 @@ no snooze bar: while an alarm rings, tap anywhere on the case.</p>
 make them about the same strength, a quarter of a second apart.</li>
 <li>After one tap the clock waits a moment (under a second) to see
 whether a second tap follows, then snoozes.</li>
-<li>Taps only do something while an alarm is ringing or snoozing. At
-other times they’re ignored, so bumping the nightstand does
-nothing.</li>
+<li>Taps only do something while an alarm is ringing or snoozing, and,
+with <strong>Screen off at night</strong> on, a tap on the dark clock
+shows the time. At other times they’re ignored, so bumping the
+nightstand does nothing.</li>
 <li>A hard bump of the nightstand can count as a tap. That can snooze
 the alarm, but never stop it: stopping always takes two taps.</li>
 <li>Turn it on or off, and choose how hard a tap must be, in
@@ -639,6 +650,13 @@ change it). Tap again while it’s bright to open the menu.</li>
 starts brightening before it rings and switches back to your day
 theme.</li>
 </ul>
+<p><strong>Screen off at night.</strong> If even a dim screen is too
+much, turn on <strong>Screen off at night</strong> in <strong>Settings →
+Day and night</strong>. The screen then goes fully dark in night mode. A
+touch, the snooze bar, or (Waveshare) a tap on the case shows the time
+at the night brightness for a few seconds; that first touch only lights
+the screen, so it can’t press anything by accident. Alarms and the
+sunrise light light the screen as usual.</p>
 <p>To change the schedule, the night theme or the night brightness, use
 <strong>Settings → Day and night</strong>. To switch night mode on or
 off right now, tap <strong>Night</strong> in the clock’s menu, or use
@@ -714,6 +732,9 @@ alt="The Radio page: your stations" />
 <figcaption aria-hidden="true">The Radio page: your
 stations</figcaption>
 </figure>
+<p>If a station can’t be played, the screen says <strong>Can’t play this
+station right now</strong> with the reason underneath, for example that
+the station sent AAC audio, which Rouse can’t play yet.</p>
 <p>Your stations come from the web page (see <a
 href="#radio-1">Radio</a> under Sounds). A station takes two or three
 seconds to start: the clock gathers a few seconds of sound first, so it
@@ -940,9 +961,10 @@ on your phone.</li>
 that plays instead if the station doesn’t answer or goes quiet (see <a
 href="#radio-1">Radio</a>).</li>
 <li><strong>Volume.</strong> How loud the alarm gets.</li>
-<li><strong>Extra loud.</strong> For heavy sleepers: much louder, a
-little harsher. Try it with <strong>▶ Clock</strong> before relying on
-it.</li>
+<li><strong>Extra loud</strong> (CYD and Freenove). For heavy sleepers:
+much louder, a little harsher. Try it with <strong>▶ Clock</strong>
+before relying on it. The Waveshare’s volume is already tuned for its
+speaker, so it doesn’t have this setting.</li>
 <li><strong>Gradually increase volume.</strong> Starts quietly and rises
 to the full volume over about 30 seconds.</li>
 <li><strong>Sunrise light.</strong> The screen slowly brightens before
@@ -1185,10 +1207,10 @@ Choose one, set the volume and the <strong>Sleep timer</strong>, and tap
 sounds</strong> has the same choices, with your stations at the end of
 the list. <strong>▶ Clock</strong> and <strong>▶ Here</strong> let you
 listen first. <strong>Start on the clock</strong> starts it.</li>
-<li><strong>Extra loud</strong> (on the web page) makes the sleep sound
-louder and fuller, for a noisy room or a heavy sleeper. Like Extra loud
-for alarms, it evens out the sound so more of it reaches the
-speaker.</li>
+<li><strong>Extra loud</strong> (on the web page; CYD and Freenove)
+makes the sleep sound louder and fuller, for a noisy room or a heavy
+sleeper. Like Extra loud for alarms, it evens out the sound so more of
+it reaches the speaker.</li>
 <li>The sound fades out over the last minute of the timer. <strong>All
 night</strong> plays until morning.</li>
 <li>Press the snooze bar to stop it. An alarm stops it too.</li>
@@ -1201,9 +1223,11 @@ src="img/clock-sleep-radio.png" style="width:45.0%" /></p>
 </section>
 <section id="radio-1" class="level2">
 <h2>Radio</h2>
-<p>Internet radio is on the Freenove and Waveshare. You can save up to
-10 stations, and use them three ways: as an alarm’s sound, as a sleep
-sound, and in the Radio view.</p>
+<p>Internet radio is on the Freenove and Waveshare. A new clock comes
+with two stations to try (WLS 94.7 FM Chicago and Radiostorm Rock 104);
+delete them if you like. You can save up to 10 stations, and use them
+three ways: as an alarm’s sound, as a sleep sound, and in the Radio
+view.</p>
 <figure>
 <img src="img/web-sounds-radio.png" style="width:45.0%"
 alt="Your stations, and finding new ones" />
@@ -1261,6 +1285,10 @@ alt="Time and weather settings" />
 </figure>
 <ul>
 <li><strong>Clock format.</strong> 12-hour or 24-hour.</li>
+<li><strong>Date order.</strong> <em>Oct 15</em> or <em>15 Oct</em>:
+month first, or day first. It applies to every theme’s date, in each of
+its formats (for example <em>Thursday, 15 October</em> or
+<em>15/10/2026</em>).</li>
 <li><strong>Time zone.</strong> Daylight saving time is handled
 automatically. (<strong>POSIX time zone</strong> and <strong>Time
 server</strong> are for unusual setups; leave them alone.)</li>
@@ -1295,6 +1323,9 @@ alt="Day and night settings" />
 <strong>From</strong> and <strong>to</strong> set it.</li>
 <li><strong>Night theme</strong> and <strong>Night
 brightness.</strong></li>
+<li><strong>Screen off at night.</strong> The screen goes dark in night
+mode; a touch shows the time at the night brightness (see <em>Night
+mode</em>).</li>
 <li><strong>Tap to brighten for.</strong> How long the screen brightens
 when tapped at night.</li>
 <li><strong>Right now.</strong> <strong>Automatic</strong> follows the
@@ -1302,6 +1333,15 @@ schedule. <strong>Day</strong> or <strong>Night</strong> overrides it
 until the schedule next changes over (so night mode switched off at 11
 PM comes back on the following night).</li>
 </ul>
+</section>
+<section id="tone" class="level2">
+<h2>Tone</h2>
+<p><strong>Settings → Tone</strong> (Freenove and Waveshare) has
+<strong>Bass</strong> and <strong>Treble</strong>, from −10 to +10 dB.
+They apply to every sound: alarms, chimes, sleep sounds and the radio.
+Changes take effect right away, so adjust them while the radio plays. A
+little treble helps a speaker that sounds muffled inside its case; how
+much bass you get depends mostly on the speaker.</p>
 </section>
 <section id="hardware" class="level2">
 <h2>Hardware</h2>
@@ -1311,12 +1351,13 @@ alt="Hardware settings" />
 <figcaption aria-hidden="true">Hardware settings</figcaption>
 </figure>
 <ul>
-<li><strong>Snooze button.</strong> Turn this on if your clock has a
-snooze bar. <strong>Button pin</strong> is the connection the snooze
-switches are wired to. The right one for your board is chosen already;
-change it only if the build guide told you to. The line under the switch
-shows whether the clock sees the button and when it was last pressed,
-which is handy for testing.</li>
+<li><strong>Snooze button.</strong> On for a clock with a snooze bar;
+it’s already on on a new CYD or Freenove clock, and does nothing if no
+switches are wired. <strong>Button pin</strong> is the connection the
+snooze switches are wired to. The right one for your board is chosen
+already; change it only if the build guide told you to. The line under
+the switch shows whether the clock sees the button and when it was last
+pressed, which is handy for testing.</li>
 <li><strong>Tap the case to snooze</strong> (Waveshare only). One tap
 snoozes, two quick taps stop (see <em>Tapping the case</em>). The line
 under the switch shows how hard your last tap was, which helps when
@@ -1330,7 +1371,7 @@ down.</li>
 <li><strong>Invert colors</strong> and <strong>Swap red and
 blue.</strong> For display boards whose colors look wrong (like a photo
 negative, or red showing as blue). You won’t need them on a clock that
-already looks right.</li>
+already looks right. Changing either one restarts the clock.</li>
 <li><strong>Brightness limit on battery.</strong> During a power outage
 the screen is held to this brightness to make the battery last
 longer.</li>
@@ -1451,6 +1492,16 @@ alt="Backup and firmware settings" />
 settings to a file; <strong>Restore from file</strong> puts them back,
 for example after a factory reset or onto a second clock. The backup
 does not include WiFi passwords, the PIN, photos or your own sounds.</p>
+<p>If the restored settings change the screen setup (inverted colors,
+red and blue) or the clock’s name, the clock restarts by itself to apply
+them.</p>
+</section>
+<section id="about-rouse" class="level2">
+<h2>About Rouse</h2>
+<p><strong>Settings → About Rouse</strong> shows the firmware version
+and board. <strong>Get Rouse news</strong> opens the sign-up on
+rouseclock.com, for an email when a new version or something new for
+Rouse comes out (a few a year).</p>
 </section>
 </section>
 <section id="updating-the-firmware" class="level1">
@@ -1547,8 +1598,10 @@ screen, <strong>Network &amp; tools</strong>, <strong>Calibrate
 touch</strong>, and tap each target as it appears. A stylus or
 fingernail works best.</p>
 <p><strong>The alarm is too quiet.</strong> Raise the alarm’s
-<strong>Volume</strong>, turn on <strong>Extra loud</strong>, or both.
-Test with <strong>▶ Clock</strong>.</p>
+<strong>Volume</strong>, and on the CYD and Freenove turn on
+<strong>Extra loud</strong>. On the Freenove and Waveshare,
+<strong>Settings → Tone</strong> can also help. Test with <strong>▶
+Clock</strong>.</p>
 <p><strong>I can’t set a quiet alarm</strong> (CYD). On the CYD, alarm
 sounds play at 25% or more and sleep sounds at 15% or more; below that
 its simple speaker output sounds rough.</p>

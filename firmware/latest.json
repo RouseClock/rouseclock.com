@@ -1,20 +1,20 @@
 {
- "version": "2.0.1",
- "notes": "fixes from the first days of 2.0",
+ "version": "2.1.0",
+ "notes": "screen off at night, Bass and Treble, day-first dates, snooze status on the web page, and clearer radio errors",
  "important": "",
- "whatsNew": "https://rouseclock.com/whats-new/#v2-0-1",
+ "whatsNew": "https://rouseclock.com/whats-new/#v2-1-0",
  "files": {
   "CYD": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.0.1-CYD-app-flash-at-0x10000.bin",
-   "size": 1767264
+   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-CYD-app-flash-at-0x10000.bin",
+   "size": 1769280
   },
   "Freenove35": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.0.1-Freenove35-app-flash-at-0x10000.bin",
-   "size": 1832032
+   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-Freenove35-app-flash-at-0x10000.bin",
+   "size": 1835360
   },
   "Waveshare35": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.0.1-Waveshare35-app-flash-at-0x10000.bin",
-   "size": 1824640
+   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-Waveshare35-app-flash-at-0x10000.bin",
+   "size": 1828528
   }
  }
 }

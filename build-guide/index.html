@@ -45,6 +45,8 @@ th { background: var(--wash); font-weight: 600; }
 .note, .tip { max-width: 720px; border-radius: 12px; padding: 12px 16px; margin: 18px 0; }
 .note { background: var(--note); }
 .tip { background: var(--amber-wash); border-left: 4px solid var(--amber); }
+.boards { max-width: 760px; border: 2px solid var(--amber); border-radius: 12px; padding: 12px 16px; margin: 18px 0; background: var(--amber-wash); }
+.boards > :first-child { margin-top: 0; } .boards > :last-child { margin-bottom: 0; } .boards table { margin: 8px 0; }
 .note > :first-child, .tip > :first-child { margin-top: 0; } .note > :last-child, .tip > :last-child { margin-bottom: 0; }
 .photo { max-width: 720px; border: 2px dashed var(--amber); background: #FFFBF5; border-radius: 12px; padding: 14px 16px 14px 62px; margin: 18px 0; position: relative; color: var(--amber-ink); font-size: 15px; }
 .photo::before { content: ""; position: absolute; left: 16px; top: 15px; width: 32px; height: 26px;
@@ -67,7 +69,7 @@ th { background: var(--wash); font-weight: 600; }
   .print-toc { display: block !important; page-break-after: always; }
   section.level1 { page-break-before: always; } section.level1:first-of-type { page-break-before: auto; }
   h1 { border-top: 0; margin-top: 0; }
-  figure, .photo, .note, .tip, tr { break-inside: avoid; }
+  figure, .photo, .note, .tip, .boards, tr { break-inside: avoid; }
   table { break-inside: auto; }   /* long tables (parts list) may continue on the next page */
   h1, h2, h3 { break-after: avoid; }
   /* the Markdown sets a width on each picture; in print the height is capped instead, so the width must follow
@@ -75,8 +77,10 @@ th { background: var(--wash); font-weight: 600; }
   figure img { width: auto !important; height: auto !important; max-width: 62%; max-height: 95mm; }
   figure img[src*="web-"] { max-height: 125mm; }
   figure img[src*="wiring"], figure img[src*="case-"] { max-width: 100%; max-height: 120mm; }
+  figure img[src*="photo-p23"] { max-width: 100%; max-height: 120mm; }
   section.level2 { break-before: auto; }
   a { color: inherit; text-decoration: none; }
+  a[href^="http"] { color: var(--amber-ink); text-decoration: underline; text-underline-offset: 2px; }
 }
 .print-toc { display: none; }
 .print-toc ul { list-style: none; padding: 0; } .print-toc ul ul { padding-left: 18px; }
@@ -89,13 +93,16 @@ th { background: var(--wash); font-weight: 600; }
 <div class="wrap">
 <nav id="toc" aria-label="Contents">
   <a class="brand" href="../"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="#2E3138" stroke-width="7" stroke-linecap="round"/></svg>Rouse</a>
-  <p class="which">Rouse Build Guide<br>Firmware 2.0.0</p>
+  <p class="which">Rouse Build Guide<br>Firmware 2.1.0</p>
   <button class="menu-btn" onclick="this.parentNode.classList.toggle('open')">Contents</button>
 <ul>
 <li><a href="#what-youll-build" id="toc-what-youll-build">What you’ll
 build</a></li>
+<li><a href="#compact-or-plus" id="toc-compact-or-plus">Compact or
+Plus?</a></li>
 <li><a href="#parts" id="toc-parts">Parts</a>
 <ul>
+<li><a href="#speakers" id="toc-speakers">Speakers</a></li>
 <li><a href="#tools" id="toc-tools">Tools</a></li>
 </ul></li>
 <li><a href="#printing-the-case" id="toc-printing-the-case">Printing the
@@ -107,7 +114,19 @@ bar switches</a></li>
 <li><a href="#speaker" id="toc-speaker">Speaker</a></li>
 <li><a href="#battery" id="toc-battery">Battery</a></li>
 </ul></li>
-<li><a href="#assembly" id="toc-assembly">Assembly</a></li>
+<li><a href="#assembly-cyd-and-freenove"
+id="toc-assembly-cyd-and-freenove">Assembly: CYD and Freenove</a>
+<ul>
+<li><a href="#mounting-the-speaker"
+id="toc-mounting-the-speaker">Mounting the speaker</a></li>
+</ul></li>
+<li><a href="#assembly-waveshare" id="toc-assembly-waveshare">Assembly:
+Waveshare</a>
+<ul>
+<li><a href="#adding-a-speaker-and-battery-to-the-waveshare--c"
+id="toc-adding-a-speaker-and-battery-to-the-waveshare--c">Adding a
+speaker and battery to the Waveshare -C</a></li>
+</ul></li>
 <li><a href="#installing-the-firmware"
 id="toc-installing-the-firmware">Installing the firmware</a></li>
 <li><a href="#first-power-up" id="toc-first-power-up">First power-up</a>
@@ -115,8 +134,6 @@ id="toc-installing-the-firmware">Installing the firmware</a></li>
 <li><a href="#setting-up" id="toc-setting-up">Setting up</a></li>
 <li><a href="#testing" id="toc-testing">Testing</a></li>
 </ul></li>
-<li><a href="#the-waveshare-board" id="toc-the-waveshare-board">The
-Waveshare board</a></li>
 <li><a href="#troubleshooting-the-build"
 id="toc-troubleshooting-the-build">Troubleshooting the build</a></li>
 </ul>
@@ -127,14 +144,17 @@ id="toc-troubleshooting-the-build">Troubleshooting the build</a></li>
   <h1>Rouse Build Guide</h1>
   <p class="subtitle">Print, wire and assemble your own Rouse alarm
 clock</p>
-  <p class="ver">For Rouse firmware 2.0.0 · November 2026</p>
+  <p class="ver">For Rouse firmware 2.1.0 · December 2026</p>
 </header>
 <div class="print-toc"><h2>Contents</h2>
 <ul>
 <li><a href="#what-youll-build" id="toc-what-youll-build">What you’ll
 build</a></li>
+<li><a href="#compact-or-plus" id="toc-compact-or-plus">Compact or
+Plus?</a></li>
 <li><a href="#parts" id="toc-parts">Parts</a>
 <ul>
+<li><a href="#speakers" id="toc-speakers">Speakers</a></li>
 <li><a href="#tools" id="toc-tools">Tools</a></li>
 </ul></li>
 <li><a href="#printing-the-case" id="toc-printing-the-case">Printing the
@@ -146,7 +166,19 @@ bar switches</a></li>
 <li><a href="#speaker" id="toc-speaker">Speaker</a></li>
 <li><a href="#battery" id="toc-battery">Battery</a></li>
 </ul></li>
-<li><a href="#assembly" id="toc-assembly">Assembly</a></li>
+<li><a href="#assembly-cyd-and-freenove"
+id="toc-assembly-cyd-and-freenove">Assembly: CYD and Freenove</a>
+<ul>
+<li><a href="#mounting-the-speaker"
+id="toc-mounting-the-speaker">Mounting the speaker</a></li>
+</ul></li>
+<li><a href="#assembly-waveshare" id="toc-assembly-waveshare">Assembly:
+Waveshare</a>
+<ul>
+<li><a href="#adding-a-speaker-and-battery-to-the-waveshare--c"
+id="toc-adding-a-speaker-and-battery-to-the-waveshare--c">Adding a
+speaker and battery to the Waveshare -C</a></li>
+</ul></li>
 <li><a href="#installing-the-firmware"
 id="toc-installing-the-firmware">Installing the firmware</a></li>
 <li><a href="#first-power-up" id="toc-first-power-up">First power-up</a>
@@ -154,8 +186,6 @@ id="toc-installing-the-firmware">Installing the firmware</a></li>
 <li><a href="#setting-up" id="toc-setting-up">Setting up</a></li>
 <li><a href="#testing" id="toc-testing">Testing</a></li>
 </ul></li>
-<li><a href="#the-waveshare-board" id="toc-the-waveshare-board">The
-Waveshare board</a></li>
 <li><a href="#troubleshooting-the-build"
 id="toc-troubleshooting-the-build">Troubleshooting the build</a></li>
 </ul>
@@ -163,19 +193,13 @@ id="toc-troubleshooting-the-build">Troubleshooting the build</a></li>
 <section id="what-youll-build" class="level1">
 <h1>What you’ll build</h1>
 <p>Rouse is an alarm clock built around a ready-made ESP32 touch-screen
-board, a 3D-printed case, a small speaker, an optional snooze bar and an
+board, a 3D-printed case, a speaker, an optional snooze bar and an
 optional backup battery. There is no circuit board to make: the wiring
-is two small switches and three plugs. Plan on less than an hour, plus
-printing time.</p>
-<figure>
-<img src="img/photo-p1.jpg" style="width:65.0%"
-alt="Everything for one clock (shown with the CYD board)" />
-<figcaption aria-hidden="true">Everything for one clock (shown with the
-CYD board)</figcaption>
-</figure>
-<p><strong>This guide covers three boards</strong>, and other boards
-that are the same size with the same mounting holes and screen position.
-They all run the same Rouse firmware:</p>
+is a few plugs and, for the snooze bar, two small switches. Plan on
+about an hour, plus printing time.</p>
+<div class="boards" data-custom-style="Note">
+<p><strong>The boards we build and test Rouse with</strong></p>
+<p class="affiliate"><em>As an Amazon Associate, The Tuscany Group earns from qualifying purchases made through the Amazon links on this page. It costs you nothing extra.</em></p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -185,56 +209,123 @@ They all run the same Rouse firmware:</p>
 <thead>
 <tr class="header">
 <th>Board</th>
-<th>Case</th>
-<th>Notes</th>
+<th>Best in</th>
+<th>Good to know</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Freenove</strong> FNK0104N, 3.5”</td>
-<td>Rouse case</td>
-<td>Glass touch screen, room for 64 photos. The board used in the
-pictures.</td>
+<td><a
+href="https://www.amazon.com/dp/B0H1VHJHS4?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0H1VHJHS4" data-goatcounter-title="Freenove
+ESP32-S3 Display 3.5” (FNK0104N)"><strong>Freenove</strong>
+ESP32-S3 Display 3.5” (FNK0104N)</a></td>
+<td>Compact or Plus</td>
+<td>Glass touch screen, internet radio, snooze bar. Sounds good with the
+large speaker in the Plus.</td>
 </tr>
 <tr class="even">
-<td><strong>CYD</strong> (Hosyond / LCDwiki E32R35T), 3.5”</td>
-<td>Rouse case</td>
-<td>Pressure-sensitive touch screen (comes with a stylus); room for 3
-photos; no internet radio. The least expensive board, with the simplest
-sound: alarms play at 25% volume or more, sleep sounds at 15% or
-more.</td>
+<td><a
+href="https://www.amazon.com/dp/B0F5HG2417?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0F5HG2417" data-goatcounter-title="Waveshare
+ESP32-S3-Touch-LCD-3.5 (bare board)"><strong>Waveshare</strong>
+ESP32-S3-Touch-LCD-3.5 (bare board)</a></td>
+<td>Plus</td>
+<td><strong>The best sound</strong> of all, with the large speaker. Tap
+the case to snooze; no snooze bar.</td>
 </tr>
 <tr class="odd">
-<td><strong>Waveshare</strong> ESP32-S3-Touch-LCD-3.5-C, in Waveshare’s
-enclosure</td>
-<td>Rouse case, Waveshare version</td>
-<td>No wiring and no snooze bar: tap the case to snooze. The enclosure
-fits into a Rouse case made for it (see <a
-href="#the-waveshare-board">The Waveshare board</a>).</td>
+<td><a
+href="https://www.amazon.com/dp/B0F9W5JM2M?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0F9W5JM2M" data-goatcounter-title="Waveshare
+ESP32-S3-Touch-LCD-3.5-C (in Waveshare’s enclosure)"><strong>Waveshare</strong>
+ESP32-S3-Touch-LCD-3.5-C (in Waveshare’s enclosure)</a></td>
+<td>Compact or Plus</td>
+<td>Works as it comes, with its own speaker; you can add a speaker and
+battery. Tap the case to snooze.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.amazon.com/dp/B0D93MBWC2?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0D93MBWC2" data-goatcounter-title="CYD:
+Hosyond 3.5” ESP32 touch screen (E32R35T)"><strong>CYD</strong>:
+Hosyond 3.5” ESP32 touch screen (E32R35T)</a></td>
+<td>Compact</td>
+<td>The least expensive. Simple sound and no internet radio; alarms,
+chimes and sleep sounds work.</td>
 </tr>
 </tbody>
 </table>
-<p>The Freenove and CYD boards have the same size, mounting holes and
-screen position, so <strong>one Rouse case fits both</strong>. It comes
-in three versions:</p>
-<ul>
-<li><strong>With snooze bar opening and stylus holder:</strong> for the
-CYD, whose stylus has a place to live.</li>
-<li><strong>With snooze bar opening:</strong> for any board.</li>
-<li><strong>Without snooze bar opening:</strong> touch screen only; no
-switches to wire.</li>
-</ul>
+<p>Not sure? The <strong>Freenove in the Compact case</strong> is the
+easiest first build; the <strong>bare Waveshare in the Plus case with
+the large speaker</strong> sounds the best.</p>
+</div>
 <figure>
-<img src="img/case-parts.png" style="width:85.0%"
-alt="The Rouse case: bezel with the name inlay (top) and the three body versions" />
-<figcaption aria-hidden="true">The Rouse case: bezel with the name inlay
-(top) and the three body versions</figcaption>
+<img src="img/photo-p23.jpg" style="width:100.0%"
+alt="Compact and Plus" />
+<figcaption aria-hidden="true">Compact and Plus</figcaption>
 </figure>
+</section>
+<section id="compact-or-plus" class="level1">
+<h1>Compact or Plus?</h1>
+<p>Rouse comes in two cases. Both have the same front, window, accent
+band and 8° tilt; the difference is what fits inside.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>Compact</strong></th>
+<th><strong>Plus</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Size</td>
+<td>114 × 84 mm front (89 mm for the Waveshare), 58 mm deep</td>
+<td>114 × 89 mm front, deeper, on a rounded base with risers</td>
+</tr>
+<tr class="even">
+<td>Speaker</td>
+<td>Either small speaker (8 Ω 28 × 28 mm or 4 Ω 28 × 31 mm)</td>
+<td>The large 4 Ω speaker (69.5 × 31 mm), or either small speaker on an
+adapter</td>
+</tr>
+<tr class="odd">
+<td>Battery</td>
+<td>Up to about 2000 mAh</td>
+<td>Up to 3000 mAh</td>
+</tr>
+<tr class="even">
+<td>Boards</td>
+<td>CYD, Freenove, Waveshare (bare or -C)</td>
+<td>Freenove, CYD, Waveshare (bare or -C)</td>
+</tr>
+<tr class="odd">
+<td>Snooze bar</td>
+<td>CYD and Freenove</td>
+<td>CYD and Freenove</td>
+</tr>
+<tr class="even">
+<td>Best for</td>
+<td>A bedside alarm clock</td>
+<td>Music and the radio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>About the sound.</strong> The small speakers give a good,
+clear sound for alarms, chimes and the radio at bedside levels. The
+large cone speaker gives a fuller, louder sound, and the Plus helps it
+along: the speaker faces down into a sound pocket under the case, closed
+at the back and sides and open at the front, so the sound comes out
+toward you instead of into the table. Choose it if music and the radio
+matter most. The Freenove runs a little quieter than the Waveshare, so
+expect to set its volume a bit higher; <strong>Bass</strong> and
+<strong>Treble</strong> in the clock’s settings fine-tune either
+one.</p>
 </section>
 <section id="parts" class="level1">
 <h1>Parts</h1>
-<p class="affiliate"><em>As an Amazon Associate, The Tuscany Group earns from qualifying purchases made through the Amazon links on this page. It costs you nothing extra.</em></p>
-<p>One clock needs:</p>
+<p>Every clock needs:</p>
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -254,66 +345,32 @@ alt="The Rouse case: bezel with the name inlay (top) and the three body versions
 <tr class="odd">
 <td>Display board</td>
 <td>1</td>
-<td>One of: Freenove ESP32-S3 Display 3.5” (FNK0104N); Hosyond 3.5”
-ESP32 touch screen (CYD); Waveshare ESP32-S3-Touch-LCD-3.5-C (the
-version in Waveshare’s enclosure, not the bare board)</td>
-<td><a href="https://www.amazon.com/dp/B0H1VHJHS4?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0H1VHJHS4" data-goatcounter-title="Freenove">Freenove</a> · <a
-href="https://www.amazon.com/dp/B0D93MBWC2?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0D93MBWC2" data-goatcounter-title="CYD">CYD</a> · <a
-href="https://www.amazon.com/dp/B0F9W5JM2M?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0F9W5JM2M" data-goatcounter-title="Waveshare">Waveshare</a></td>
+<td>One of the four boards above</td>
+<td>See above</td>
 </tr>
 <tr class="even">
-<td>Tactile switch, 6 × 6 mm base, 8 mm stem (6×6×8)</td>
-<td>2</td>
-<td>For the snooze bar. Skip for the case without snooze bar opening,
-and for the Waveshare.</td>
-<td><a href="https://www.amazon.com/dp/B07ZBHXBZ4?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B07ZBHXBZ4" data-goatcounter-title="Switches">Switches</a></td>
-</tr>
-<tr class="odd">
-<td>Speaker, 8 Ω 2 W, 28 × 28 mm, with 2-pin 1.25 mm plug</td>
+<td>Speaker</td>
 <td>1</td>
-<td>Plugs straight into the board. Fits the case as designed.</td>
-<td><a href="https://www.amazon.com/dp/B0GXJZXFVF?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0GXJZXFVF" data-goatcounter-title="Speaker">Speaker</a></td>
-</tr>
-<tr class="even">
-<td><em>Or, for more volume:</em> speaker, 4 Ω 3 W, 28.2 × 31 × 15.3 mm,
-with 2-pin 2.0 mm plug</td>
-<td>1</td>
-<td>Louder and fuller. Its plug is the larger 2.0 mm size, so it needs a
-1.25 mm lead spliced on (see <a href="#speaker">Speaker</a>). Fits the
-case slightly tilted and glued.</td>
-<td><a href="https://www.amazon.com/dp/B0BTP67F81?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0BTP67F81" data-goatcounter-title="Louder speaker">Louder speaker</a>
-(choose <strong>3W 4Ohm</strong>)</td>
-</tr>
-<tr class="odd">
-<td>2-pin JST PH1.25 leads with wires (“pigtails”)</td>
-<td>1</td>
-<td>Only for the 4 Ω speaker. Usually sold as plug-and-socket pairs; use
-the half whose plug matches the 8 Ω speaker’s (it fits the board’s
-<strong>SPEAKER</strong> connector).</td>
-<td><a href="https://www.amazon.com/dp/B013JRWCBU?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B013JRWCBU" data-goatcounter-title="Leads">Leads</a></td>
-</tr>
-<tr class="even">
-<td>Heat-shrink tubing, about 2–3 mm</td>
-<td>2 short pieces</td>
-<td>Only for the 4 Ω speaker: covers the two soldered joints.</td>
+<td>See <a href="#speakers">Speakers</a> below. The Waveshare -C can
+also use its built-in speaker.</td>
 <td></td>
 </tr>
 <tr class="odd">
-<td>LiPo battery, 3.7 V single cell, 1100–2000 mAh, with 2-pin 1.25 mm
-plug</td>
+<td>LiPo battery, 3.7 V single cell, with 2-pin 1.25 mm plug</td>
 <td>1</td>
-<td>Optional backup; bigger runs longer. The board charges it. Any brand
-works if it has the 1.25 mm plug and fits (up to about 50 × 34 × 10 mm);
-packs of two or four cost less per battery. <strong>Check the polarity
-before plugging it in</strong> (see <a
-href="#battery">Battery</a>).</td>
+<td>Optional backup; bigger runs longer. The board charges it. Compact:
+up to about 2000 mAh (50 × 34 × 10 mm). Plus: up to 3000 mAh (65 × 35 ×
+10 mm). <strong>Check the polarity before plugging it in</strong> (see
+<a href="#battery">Battery</a>).</td>
 <td><a href="https://www.amazon.com/dp/B0FPCWFFYB?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0FPCWFFYB" data-goatcounter-title="Battery">Battery</a></td>
 </tr>
 <tr class="even">
-<td>Pan head screws, M2.5 × 6</td>
+<td>Self-tapping screws, M3 × 6</td>
 <td>4</td>
-<td>Hold the board in the bezel.</td>
-<td><a href="https://www.amazon.com/dp/B0B8C6CTYD?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0B8C6CTYD" data-goatcounter-title="M2.5 screws">M2.5 screws</a></td>
+<td>Hold the board in the bezel (Freenove, CYD) or the four ears
+(Waveshare).</td>
+<td><a href="https://www.amazon.com/dp/B0GF7YZZZD?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0GF7YZZZD" data-goatcounter-title="M3 screws">M3 screws</a> (the
+same kit as the × 8)</td>
 </tr>
 <tr class="odd">
 <td>Self-tapping screws, M3 × 8</td>
@@ -338,38 +395,194 @@ tape">Foam
 tape</a></td>
 </tr>
 <tr class="even">
-<td>Hook-up wire, 22 AWG stranded</td>
-<td>about 20 cm (8”)</td>
-<td>Between the two switches.</td>
-<td><a href="https://www.amazon.com/dp/B01LH1FR6M?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B01LH1FR6M" data-goatcounter-title="Wire">Wire</a></td>
-</tr>
-<tr class="odd">
-<td>Filament (PLA or PLA+)</td>
-<td>about 100 g</td>
+<td>Filament: PLA, PLA+ or PETG</td>
+<td>about 100–150 g</td>
 <td>One main color and one accent color.</td>
 <td></td>
 </tr>
 </tbody>
 </table>
-<p>The links are examples of what was used for the clock in this guide;
-equivalent parts work just as well.</p>
+<p><strong>For the Freenove and CYD:</strong></p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Qty</th>
+<th>Notes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tactile switch, 6 × 6 mm base, 8 mm stem (6×6×8)</td>
+<td>2</td>
+<td>For the snooze bar. Skip them with the case back that has no snooze
+bar opening.</td>
+<td><a href="https://www.amazon.com/dp/B07ZBHXBZ4?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B07ZBHXBZ4" data-goatcounter-title="Switches">Switches</a></td>
+</tr>
+<tr class="even">
+<td>Hook-up wire, 22 AWG stranded</td>
+<td>about 20 cm (8”)</td>
+<td>Between the two switches.</td>
+<td><a href="https://www.amazon.com/dp/B01LH1FR6M?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B01LH1FR6M" data-goatcounter-title="Wire">Wire</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>For the Waveshare boards:</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Qty</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Screws, M2 × 4</td>
+<td>4</td>
+<td><strong>Bare board only:</strong> through the ears into the board’s
+own standoffs.</td>
+</tr>
+</tbody>
+</table>
 <div class="note" data-custom-style="Note">
 <p><strong>The cable for the snooze bar comes with the board.</strong>
 The Freenove and CYD boards include short cables with plugs (pigtails)
 for their small connectors. One of them connects the snooze bar to the
 board.</p>
 </div>
+<section id="speakers" class="level2">
+<h2>Speakers</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Speaker</th>
+<th>Fits</th>
+<th>Notes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Small, 8 Ω 2 W, 28 × 28 mm</strong>, 2-pin 1.25 mm plug</td>
+<td>Compact; Plus with the adapter</td>
+<td>Plugs straight into the board.</td>
+<td><a href="https://www.amazon.com/dp/B0GWH7W4MR?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0GWH7W4MR" data-goatcounter-title="8 Ω speaker">8 Ω speaker</a></td>
+</tr>
+<tr class="even">
+<td><strong>Small, 4 Ω 3 W, 28.2 × 31 × 15.3 mm</strong>, 2-pin 2.0 mm
+plug</td>
+<td>Compact; Plus with the adapter</td>
+<td>A little louder. Its plug is the larger 2.0 mm size, so it needs a
+1.25 mm lead spliced on (see <a href="#speaker">Speaker</a>).</td>
+<td><a href="https://www.amazon.com/dp/B0BTP67F81?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0BTP67F81" data-goatcounter-title="4 Ω speaker">4 Ω speaker</a>
+(choose <strong>3W 4Ohm</strong>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Large, 4 Ω 3 W, 69.5 × 31 × 17 mm</strong>, four mounting
+holes, 2-pin 2.0 mm (JST PH2.0) plug</td>
+<td>Plus</td>
+<td>The fullest, loudest sound. Held by M3 screws and nuts. Like the
+small 4 Ω speaker, it needs a 1.25 mm lead spliced on, or an adapter
+cable.</td>
+<td><a href="https://www.amazon.com/dp/B0CT35138X?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0CT35138X" data-goatcounter-title="Large
+speaker">Large
+speaker</a></td>
+</tr>
+</tbody>
+</table>
+<p>For the 4 Ω speakers (and battery extensions) you may also need:</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>Qty</th>
+<th>Notes</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2-pin JST PH1.25 leads with wires (“pigtails”)</td>
+<td>1</td>
+<td>To splice a 1.25 mm plug on. Use the half whose plug fits the
+board’s <strong>SPEAKER</strong> connector. Also handy for a battery
+extension.</td>
+<td><a href="https://www.amazon.com/dp/B013JRWCBU?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B013JRWCBU" data-goatcounter-title="1.25 mm
+leads">1.25 mm
+leads</a></td>
+</tr>
+<tr class="even">
+<td>2-pin JST PH2.0 leads with wires</td>
+<td>1</td>
+<td>Optional: with a 1.25 mm lead, makes an adapter cable (2.0 mm socket
+to 1.25 mm plug), so the speaker’s own wires stay uncut.</td>
+<td><a href="https://www.amazon.com/dp/B088NFRNZ2?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B088NFRNZ2" data-goatcounter-title="2.0 mm leads">2.0 mm leads</a></td>
+</tr>
+<tr class="odd">
+<td>Heat-shrink tubing, about 2–3 mm</td>
+<td>2 short pieces</td>
+<td>Covers the two soldered joints.</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Plus, large speaker:</strong> M3 × 8 or M3 × 10 screws, M3
+nuts (washers optional)</td>
+<td>2–4</td>
+<td>Hold the speaker to the floor of the case.</td>
+<td><a href="https://www.amazon.com/dp/B0GHVDC8GD?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0GHVDC8GD" data-goatcounter-title="M3 screws and
+nuts">M3 screws and
+nuts</a></td>
+</tr>
+<tr class="odd">
+<td><strong>Plus, small speaker:</strong> M3 × 8 or M3 × 10 screws, M3
+nuts</td>
+<td>4</td>
+<td>Hold the small-speaker adapter.</td>
+<td><a href="https://www.amazon.com/dp/B0GHVDC8GD?tag=tuscanygroup-20" rel="sponsored noopener" data-goatcounter-click="amazon/build-guide/B0GHVDC8GD" data-goatcounter-title="M3 screws and
+nuts">M3 screws and
+nuts</a></td>
+</tr>
+</tbody>
+</table>
+<p>The links are examples of what was used for the clocks in this guide;
+equivalent parts work just as well.</p>
+</section>
 <section id="tools" class="level2">
 <h2>Tools</h2>
 <ul>
 <li>3D printer (any; a two-color printer, such as one with an AMS, can
 print the name on the bezel in the accent color)</li>
-<li>Soldering iron and solder</li>
+<li>Soldering iron and solder (snooze bar; splicing a speaker lead)</li>
 <li>Small Phillips screwdriver</li>
 <li>Wire cutters and strippers</li>
-<li>Hot glue gun (or a small piece of foam tape) for the speaker</li>
-<li>A heat gun or lighter for the heat-shrink (only for the 4 Ω
-speaker)</li>
+<li>Hot glue gun (or a small piece of foam tape) for the small
+speakers</li>
+<li>A heat gun or lighter for the heat-shrink (only when splicing)</li>
 <li>A computer with Chrome or Microsoft Edge and a USB-C
 <strong>data</strong> cable, to install the firmware</li>
 </ul>
@@ -377,12 +590,16 @@ speaker)</li>
 </section>
 <section id="printing-the-case" class="level1">
 <h1>Printing the case</h1>
-<p>Download <strong>Rouse-case-v1.1.3mf</strong> (Bambu Studio and
-OrcaSlicer) or the STL files (any slicer) from rouseclock.com/downloads,
-or print it from <a
-href="https://makerworld.com/en/models/3559183-rouse-bedside-alarm-clock-for-3-5-esp32-screens">MakerWorld</a>.
-The 3MF has every part on its own plate, already turned the right way
-up:</p>
+<p>Download the case from rouseclock.com/downloads, or print it from
+MakerWorld:</p>
+<ul>
+<li><strong>Rouse-Compact-v2.0.3mf</strong> or
+<strong>Rouse-Plus-v1.0.3mf</strong> for Bambu Studio and OrcaSlicer:
+every part on its own plate, already turned the right way up, with the
+print settings included.</li>
+<li>The <strong>STL</strong> files, for any slicer.</li>
+</ul>
+<p><strong>Compact</strong> (Rouse-Compact-v2.0.3mf):</p>
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -393,73 +610,158 @@ up:</p>
 <tr class="header">
 <th>Plate</th>
 <th>Part</th>
-<th>Color</th>
+<th>For</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td>Case with snooze bar opening and stylus holder</td>
-<td>Main</td>
+<td>Back, with snooze bar opening</td>
+<td>CYD, Freenove</td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td>Case with snooze bar opening</td>
-<td>Main</td>
+<td>Bezel (name in the accent color) and band ring</td>
+<td>CYD, Freenove</td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td>Case without snooze bar opening</td>
-<td>Main</td>
+<td>Snooze bar</td>
+<td>CYD, Freenove</td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td>Bezel, with the “Rouse” name inlaid</td>
-<td>Main, name in accent</td>
+<td>Back, with snooze bar opening and stylus holder</td>
+<td>CYD</td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td>Bezel, with the name engraved</td>
-<td>Main</td>
+<td>Back, no snooze bar</td>
+<td>CYD, Freenove without switches</td>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>Band ring and snooze bar</td>
-<td>Accent</td>
+<td>Bezel with the name engraved, and band ring</td>
+<td>CYD, Freenove; single-color printers</td>
 </tr>
 <tr class="odd">
-<td>7–10</td>
-<td>The same parts for the Waveshare version: case, bezel (inlaid or
-engraved name), band ring</td>
-<td>as above</td>
+<td>7</td>
+<td>Back</td>
+<td>Waveshare (both)</td>
+</tr>
+<tr class="even">
+<td>8–9</td>
+<td>Bezel (name in the accent color), band ring and four ears: bare
+board (8) or -C (9)</td>
+<td>Waveshare</td>
+</tr>
+<tr class="odd">
+<td>10–11</td>
+<td>The same with the name engraved: bare board (10) or -C (11)</td>
+<td>Waveshare; single-color printers</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Print one case (plates 1–3), one bezel (plate 4 or 5), and
-plate 6.</strong> If your case has no snooze bar opening, delete the
-snooze bar from plate 6 before printing.</p>
+<p><strong>Plus</strong> (Rouse-Plus-v1.0.3mf):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Plate</th>
+<th>Part</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Back</td>
+<td>Waveshare (both)</td>
+</tr>
+<tr class="even">
+<td>2–3</td>
+<td>Bezel (name in the accent color), band ring and four ears: bare
+board (2) or -C (3)</td>
+<td>Waveshare</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Back, with snooze bar opening</td>
+<td>CYD, Freenove</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Bezel (name in the accent color) and band ring</td>
+<td>CYD, Freenove</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Snooze bar</td>
+<td>CYD, Freenove</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Small-speaker adapter</td>
+<td>Only with a small speaker</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Back, no snooze bar</td>
+<td>CYD, Freenove without switches</td>
+</tr>
+<tr class="even">
+<td>9–11</td>
+<td>Bezels with the name engraved, and band rings: standard (9),
+Waveshare bare board (10), Waveshare -C (11)</td>
+<td>Single-color printers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Print one back, one bezel with its band ring (and ears for
+the Waveshare), and, for the CYD and Freenove, the snooze
+bar.</strong></p>
 <ul>
 <li><strong>Material:</strong> PLA or PLA+, 0.2 mm layers, 3 walls, 15 %
-infill. The clock in this guide is charcoal with an orange accent.</li>
-<li><strong>Supports:</strong> none except two small areas the 3MF
-already marks: the top edge of the USB opening and the front edge of the
-snooze bar opening. With the STL files, add supports at those two places
-yourself.</li>
-<li><strong>The name:</strong> plate 4’s bezel prints face down with
-“Rouse” in its first layers as a second color, for printers that can
-change filament (such as an AMS). On a single-color printer, use plate
-5: the name is engraved 1 mm into the face and reads by its shadow.</li>
+infill. <strong>PETG</strong> also works well and makes the snooze bar’s
+clips tougher.</li>
+<li><strong>Supports:</strong> only under the snooze bar opening, and
+the 3MF already marks it. With the STL files, add support under the
+front edge of that opening yourself. The USB opening needs none.</li>
+<li><strong>The Plus backs</strong> print with finer 0.12 mm layers over
+their rounded top edge, and ironing on the top surfaces; the 3MF sets
+both.</li>
+<li><strong>The name:</strong> the bezel prints face down with “Rouse”
+in its first layers as a second color, for printers that can change
+filament (such as an AMS). On a single-color printer, use an engraved
+bezel: the name is cut 1 mm into the face and reads by its shadow.</li>
+<li><strong>The snooze bar</strong> prints without a brim.</li>
 </ul>
 <figure>
-<img src="img/photo-p2.jpg" style="width:65.0%"
-alt="The printed parts" />
-<figcaption aria-hidden="true">The printed parts</figcaption>
+<img src="img/photo-p24.jpg" style="width:45.0%"
+alt="The printed parts (Compact)" />
+<figcaption aria-hidden="true">The printed parts (Compact)</figcaption>
+</figure>
+<figure>
+<img src="img/photo-p25.jpg" style="width:45.0%"
+alt="The printed parts (Plus, Waveshare)" />
+<figcaption aria-hidden="true">The printed parts (Plus,
+Waveshare)</figcaption>
 </figure>
 <div class="tip" data-custom-style="Tip">
-<p><strong>Check the stylus holder</strong> (plate 1 only). The CYD’s
-stylus should slide into the holder and stay put. Printers differ a
-little; if it is too tight, run a 13/64” (5.2 mm) drill bit through it
-by hand.</p>
+<p><strong>A clean build plate matters for the name.</strong> The
+letters are small and print first. Wash the plate now and then with warm
+water and dish soap: wiping with alcohol spreads skin oils rather than
+removing them. If one letter keeps failing in the same spot, move the
+bezel to another part of the plate.</p>
+</div>
+<div class="tip" data-custom-style="Tip">
+<p><strong>Check the stylus holder</strong> (Compact, plate 4). The
+CYD’s stylus should slide into the holder and stay put. If it is too
+tight, run a 13/64” (5.2 mm) drill bit through it by hand.</p>
 </div>
 </section>
 <section id="wiring" class="level1">
@@ -468,7 +770,8 @@ by hand.</p>
 bar, which needs a few solder joints.</p>
 <section id="snooze-bar-switches" class="level2">
 <h2>Snooze bar switches</h2>
-<p>Skip this if your case has no snooze bar opening.</p>
+<p>For the CYD and Freenove with a snooze bar opening. Skip this
+otherwise.</p>
 <p>Look at a switch from below. Its body is a rectangle, with two pins
 coming out of each of the two long sides:</p>
 <ul>
@@ -572,8 +875,8 @@ clipped off at the plug</figcaption>
 <h2>Speaker</h2>
 <p>The speaker’s plug goes into the board’s <strong>SPEAKER</strong>
 connector. It only fits one way.</p>
-<p><strong>The louder 4 Ω speaker</strong> comes with a larger 2.0 mm
-plug, which doesn’t fit the board. Replace it with a 1.25 mm lead:</p>
+<p><strong>A speaker with a 2.0 mm plug</strong> (both 4 Ω speakers)
+doesn’t fit the board. Replace its plug with a 1.25 mm lead:</p>
 <figure>
 <img src="img/speaker-splice.png" style="width:90.0%"
 alt="Splicing a 1.25 mm lead onto the 4 Ω speaker" />
@@ -628,41 +931,38 @@ battery. Plugging a battery in backwards can damage the board.</p>
 the bare plug pins away from metal.</p>
 </section>
 </section>
-<section id="assembly" class="level1">
-<h1>Assembly</h1>
+<section id="assembly-cyd-and-freenove" class="level1">
+<h1>Assembly: CYD and Freenove</h1>
+<p>The steps are the same in both cases; only the speaker is mounted
+differently.</p>
 <figure>
-<img src="img/photo-p16.jpg" style="width:75.0%"
-alt="Everything connected, ready to close (Freenove, with the louder 4 Ω speaker in the cradle)" />
+<img src="img/photo-p26.jpg" style="width:45.0%"
+alt="Everything connected, ready to close (Compact, Freenove)" />
 <figcaption aria-hidden="true">Everything connected, ready to close
-(Freenove, with the louder 4 Ω speaker in the cradle)</figcaption>
+(Compact, Freenove)</figcaption>
 </figure>
 <ol type="1">
 <li><strong>Board into the bezel.</strong> Lay the bezel face down on a
 soft cloth. Set the board in it, screen down, with the USB port toward
-the side with the USB opening in the case. Screw it to the four posts
-with the <strong>M2.5 × 6</strong> screws. Snug, not tight; the screws
-hold the board in place.</li>
+the side with the USB opening in the back. Screw it to the four posts
+with the <strong>M3 × 6</strong> self-tapping screws. They cut their own
+thread: snug, not tight.</li>
 <li><strong>Snooze cable.</strong> Plug the snooze cable into the board
 (see <a href="#wiring">Wiring</a>) and route it along the edge so it
 won’t be pinched.</li>
-<li><strong>Speaker.</strong> Put a dot of hot glue in each inside
-corner of the speaker cradle, at the bottom and on the sides,
-<strong>before</strong> setting the speaker in; glue added afterward is
-hard to place and holds less well. Then set the speaker face down in its
-cradle on the base, over the grille holes, and press it down while the
-glue sets. The 4 Ω speaker is a little longer than the cradle: set it
-with its wire end toward the front, tilted up slightly at the back, and
-glue it the same way. Plug it into <strong>SPEAKER</strong>.</li>
+<li><strong>Speaker.</strong> See <a
+href="#mounting-the-speaker">Mounting the speaker</a> below. Plug it
+into <strong>SPEAKER</strong>.</li>
 <li><strong>Battery.</strong> Stick the battery to the inside of the
 back wall with the foam tape, plug end toward the bottom. Check the
 polarity (above), then plug it into <strong>BAT</strong>.</li>
 <li><strong>Snooze bar.</strong> Push the snooze bar into the slot on
-top of the body from outside until its two hooks click under the catches
-inside.</li>
+top of the back from outside until its two clips click under the catches
+inside. Press straight down, near the clips.</li>
 <li><strong>Band ring.</strong> Lay the band ring over the bezel’s
 lip.</li>
 <li><strong>Close the case.</strong> Hook the bezel’s two top hooks
-behind the rails under the top of the body, then swing the bottom of the
+behind the rails under the top of the back, then swing the bottom of the
 bezel in. Make sure no wire is caught between the parts.</li>
 <li><strong>Screws.</strong> Turn the clock over and drive the two
 <strong>M3 × 8</strong> self-tapping screws up through the holes in the
@@ -672,21 +972,9 @@ as they’re snug.</li>
 dimples on the base.</li>
 </ol>
 <figure>
-<img src="img/photo-p14.jpg" style="width:80.0%"
-alt="The speaker in its cradle, the battery on the back wall and the snooze bar" />
-<figcaption aria-hidden="true">The speaker in its cradle, the battery on
-the back wall and the snooze bar</figcaption>
-</figure>
-<figure>
-<img src="img/photo-p15.jpg" style="width:70.0%"
-alt="The battery held by foam tape" />
-<figcaption aria-hidden="true">The battery held by foam
-tape</figcaption>
-</figure>
-<figure>
-<img src="img/photo-p17.jpg" style="width:80.0%"
-alt="The snooze bar’s hooks under the catches" />
-<figcaption aria-hidden="true">The snooze bar’s hooks under the
+<img src="img/photo-p27.jpg" style="width:45.0%"
+alt="The snooze bar’s clips under the catches" />
+<figcaption aria-hidden="true">The snooze bar’s clips under the
 catches</figcaption>
 </figure>
 <figure>
@@ -696,11 +984,136 @@ alt="Closing the case: top hooked in, bottom still swung out" />
 still swung out</figcaption>
 </figure>
 <figure>
-<img src="img/photo-p19.jpg" style="width:70.0%"
-alt="The underside: two M3 screws, four bumper pads and the speaker grille" />
-<figcaption aria-hidden="true">The underside: two M3 screws, four bumper
-pads and the speaker grille</figcaption>
+<img src="img/photo-p28.jpg" style="width:45.0%" alt="The underside" />
+<figcaption aria-hidden="true">The underside</figcaption>
 </figure>
+<section id="mounting-the-speaker" class="level2">
+<h2>Mounting the speaker</h2>
+<p><strong>Compact, small speaker.</strong> The cradle on the base is
+open at the front so both small speakers fit. Put a dot of hot glue in
+each inside corner of the cradle <strong>before</strong> setting the
+speaker in. Set the speaker face down over the grille, pushed against
+the back and sides of the cradle, and press it down while the glue sets.
+The 4 Ω speaker goes in with its 31 mm side front to back and its
+mounting wings out to the sides.</p>
+<figure>
+<img src="img/photo-p29.jpg" style="width:45.0%"
+alt="The 4 Ω speaker in the Compact cradle" />
+<figcaption aria-hidden="true">The 4 Ω speaker in the Compact
+cradle</figcaption>
+</figure>
+<p><strong>Plus, large speaker.</strong> The speaker lies face down on
+the floor of the case, over the grille, and is held by M3 screws from
+below with nuts inside. The two front screws are enough; the back two
+are optional and harder to reach.</p>
+<figure>
+<img src="img/photo-p30.jpg" style="width:45.0%"
+alt="The large speaker in the Plus" />
+<figcaption aria-hidden="true">The large speaker in the
+Plus</figcaption>
+</figure>
+<p><strong>Plus, small speaker.</strong> Screw the small-speaker adapter
+to the floor with four M3 screws and nuts, then glue the speaker into
+its pocket. The 4 Ω speaker fits the pocket exactly, with its 31 mm side
+front to back and its wings out to the sides; the 8 Ω speaker sits
+pushed against three sides of the pocket.</p>
+<figure>
+<img src="img/photo-p31.jpg" style="width:45.0%"
+alt="The small-speaker adapter" />
+<figcaption aria-hidden="true">The small-speaker adapter</figcaption>
+</figure>
+<div class="note" data-custom-style="Note">
+<p><strong>The bumpers and the sound.</strong> On the Plus, the bumper
+pads lift the base slightly off the table, which keeps the clock from
+rocking or sliding. Without them the base seals against the table and
+the bass is a touch fuller; the bumpers are still the better choice.</p>
+</div>
+</section>
+</section>
+<section id="assembly-waveshare" class="level1">
+<h1>Assembly: Waveshare</h1>
+<p>Both Waveshare boards mount in their own bezel with four printed
+<strong>ears</strong>, in either case. They have no snooze bar: the
+board’s motion sensor lets you <strong>tap the case</strong> to snooze
+(one tap) or stop the alarm (two quick taps). The touch screen’s
+<strong>Snooze</strong> button works too.</p>
+<ol type="1">
+<li><strong>Install the firmware</strong> first (see <a
+href="#installing-the-firmware">Installing the firmware</a>, choosing
+<strong>Waveshare</strong>). The USB port stays reachable later, but the
+<strong>BOOT</strong> button will be inside the case.</li>
+<li><strong>Board into the bezel.</strong> Lay the bezel face down on a
+soft cloth and set the board in it, screen down, with its USB-C port on
+the side toward the back’s USB opening.</li>
+<li><strong>Ears.</strong> Fix the four ears over the posts with the
+<strong>M3 × 6</strong> self-tapping screws. <strong>Bare
+board:</strong> also screw each ear to the board’s standoff with an
+<strong>M2</strong> screw. <strong>-C:</strong> the ears press on the
+enclosure’s rubber feet, so tapping the screen can’t push it back.</li>
+<li><strong>Speaker and battery.</strong> Mount the speaker as for the
+other boards (see <a href="#mounting-the-speaker">Mounting the
+speaker</a>) and plug it and the battery in. The -C can also use its own
+built-in speaker; see below.</li>
+<li><strong>Band ring and closing.</strong> Lay the band ring over the
+bezel’s lip, hook the bezel’s two top hooks behind the rails under the
+top of the back, and swing the bottom in.</li>
+<li><strong>Screws and feet.</strong> Drive the two <strong>M3 ×
+8</strong> screws up through the base, and stick the bumper pads into
+the dimples.</li>
+<li><strong>Test the tap.</strong> Set an alarm a minute ahead (or use
+<strong>Ring it now (test)</strong> in the alarm editor). When it rings,
+tap the case once: it snoozes. Then tap twice quickly: the snooze is
+cancelled.</li>
+</ol>
+<figure>
+<img src="img/photo-p32.jpg" style="width:45.0%"
+alt="The bare Waveshare board and its ears" />
+<figcaption aria-hidden="true">The bare Waveshare board and its
+ears</figcaption>
+</figure>
+<figure>
+<img src="img/photo-p33.jpg" style="width:45.0%"
+alt="The Waveshare -C and its ears" />
+<figcaption aria-hidden="true">The Waveshare -C and its
+ears</figcaption>
+</figure>
+<p>Three small holes in the top of the back, above the board’s buttons,
+let you press <strong>PWR</strong>, <strong>RESET</strong> and
+<strong>BOOT</strong> with a straightened paperclip or a small Allen
+key. Seen from the front, the holes are, from the left: BOOT, RESET,
+PWR.</p>
+<p><strong>On battery alone,</strong> the bare board starts when you
+press <strong>PWR</strong> through its hole.</p>
+<section id="adding-a-speaker-and-battery-to-the-waveshare--c"
+class="level2">
+<h2>Adding a speaker and battery to the Waveshare -C</h2>
+<p>The -C works as it comes, with the speaker inside Waveshare’s
+enclosure, and the Compact back has slots in its top to let that
+speaker’s sound out. To use a bigger speaker and a battery, run their
+wires into the enclosure through the camera opening:</p>
+<ol type="1">
+<li>Peel off the enclosure’s four black rubber bumpers to uncover its
+four screws.</li>
+<li>Remove the four screws and lift the back cover off the
+enclosure.</li>
+<li>Lift the latch on the camera’s ribbon-cable connector, slide the
+cable out toward the center of the board, and remove the camera.</li>
+<li>Route the speaker and battery cables through the camera opening in
+the center of the cover, and plug them into the board’s speaker and
+battery sockets. Short adapter cables (2.0 mm socket to 1.25 mm plug for
+the 4 Ω speakers) make this easier than splicing.</li>
+<li>Put the back cover on again, reinstall the four screws, and press
+the four rubber bumpers back on.</li>
+<li>Mount the speaker and battery in the back as for the other
+boards.</li>
+</ol>
+<figure>
+<img src="img/photo-p35.jpg" style="width:45.0%"
+alt="The wires through the camera opening" />
+<figcaption aria-hidden="true">The wires through the camera
+opening</figcaption>
+</figure>
+</section>
 </section>
 <section id="installing-the-firmware" class="level1">
 <h1>Installing the firmware</h1>
@@ -725,7 +1138,7 @@ download mode by holding <strong>BOOT</strong>, pressing and releasing
 <div class="note" data-custom-style="Note">
 <p><strong>Prefer the command line?</strong> Each release also has a
 <strong>FULL</strong> firmware file for each board (for example
-<em>Rouse-1.0.0-Freenove35-FULL-flash-at-0x0.bin</em>), which any ESP32
+<em>Rouse-2.1.0-Freenove35-FULL-flash-at-0x0.bin</em>), which any ESP32
 flashing tool such as esptool can write at address 0x0.</p>
 </div>
 </section>
@@ -735,7 +1148,9 @@ flashing tool such as esptool can write at address 0x0.</p>
 <h2>Setting up</h2>
 <p>Follow <strong>First setup</strong> in the Rouse Operating Manual:
 join the clock’s <strong>Rouse-</strong> WiFi network with your phone,
-pick your home WiFi, then open <strong>http://rouse.local</strong>.</p>
+pick your home WiFi, then open <strong>http://rouse.local</strong>. The
+Freenove and Waveshare start with two radio stations, so the radio works
+right away.</p>
 <p>If the picture looks wrong, it’s quick to fix in the web page under
 <strong>Settings → Hardware</strong>: <strong>Invert colors</strong> for
 a photo-negative look, <strong>Swap red and blue</strong> if red shows
@@ -746,84 +1161,19 @@ target as it appears.</p>
 <section id="testing" class="level2">
 <h2>Testing</h2>
 <ol type="1">
-<li><strong>Snooze bar.</strong> In <strong>Settings →
-Hardware</strong>, turn on <strong>Snooze button</strong> (the pin is
-already correct for your board). Press the snooze bar: the line under
-the switch shows the press. Press each end of the bar; both should
-register.</li>
+<li><strong>Snooze bar</strong> (CYD, Freenove). <strong>Snooze
+button</strong> in <strong>Settings → Hardware</strong> is already on.
+Press the snooze bar: the line under the switch shows the press. Press
+each end of the bar; both should register.</li>
 <li><strong>Sound.</strong> In <strong>Alarms</strong>, add an alarm and
-tap <strong>Ring it now (test)</strong>. Snooze it with the bar, then
-hold the bar to stop it.</li>
+tap <strong>Ring it now (test)</strong>. Snooze it with the bar (or a
+tap on the Waveshare), then hold the bar to stop it.</li>
 <li><strong>Battery.</strong> <strong>Settings → Status</strong> shows
 the battery level. Unplug USB for a few minutes: the clock keeps
 running.</li>
 </ol>
 <p>Your Rouse is ready. Everything else is in the Operating Manual.</p>
 </section>
-</section>
-<section id="the-waveshare-board" class="level1">
-<h1>The Waveshare board</h1>
-<p>The Waveshare ESP32-S3-Touch-LCD-3.5-C comes in Waveshare’s own
-enclosure, with its own speaker and touch screen. It doesn’t need
-wiring: the whole enclosure goes into a Rouse case made for it, with the
-same look, window, band and 8° tilt as the other Rouse cases, just 6 mm
-taller.</p>
-<figure>
-<img src="img/case-ws.png" style="width:85.0%"
-alt="The Waveshare version: the sound grille and the paperclip holes over the buttons on top, and the USB opening on the right" />
-<figcaption aria-hidden="true">The Waveshare version: the sound grille
-and the paperclip holes over the buttons on top, and the USB opening on
-the right</figcaption>
-</figure>
-<p><strong>You need:</strong> the Waveshare board in its enclosure, the
-two <strong>M3 × 8</strong> self-tapping screws and the four bumper pads
-from the parts list. There’s no snooze bar and nothing to wire: the
-board’s motion sensor lets you <strong>tap the case</strong> to snooze
-(one tap) or stop the alarm (two quick taps). The touch screen’s
-<strong>Snooze</strong> button works too.</p>
-<p><strong>Print</strong> plates 7–10 of the 3MF: the Waveshare case,
-one of the two Waveshare bezels (plate 8 with the inlaid name, or plate
-9 with the name engraved), and the Waveshare band ring.</p>
-<ol type="1">
-<li><p><strong>Install the firmware</strong> first (see <a
-href="#installing-the-firmware">Installing the firmware</a>, choosing
-<strong>Waveshare</strong>). The USB port stays reachable later, but the
-enclosure’s <strong>BOOT</strong> button will be inside the
-case.</p></li>
-<li><p><strong>Enclosure into the bezel.</strong> Lay the bezel face
-down on a soft cloth and press the enclosure into it, screen down, with
-its USB-C port on the side toward the case’s USB opening. Small ribs on
-the bezel’s inner walls keep it centered. When the case is closed, four
-posts inside the case press on the enclosure’s rubber feet, so tapping
-the screen can’t push it back.</p></li>
-<li><p><strong>Band ring and closing.</strong> Lay the band ring over
-the bezel’s lip, hook the bezel’s two top hooks behind the rails under
-the top of the case, and swing the bottom in.</p></li>
-<li><p><strong>Screws and feet.</strong> Drive the two M3 × 8 screws up
-through the base, and stick the bumper pads into the dimples.</p></li>
-<li><p><strong>Test the tap.</strong> Set an alarm a minute ahead (or
-use <strong>Ring it now (test)</strong> in the alarm editor). When it
-rings, tap the case once: it snoozes. Then tap twice quickly: the snooze
-is cancelled. Tap-to-snooze is on by default; its settings are in
-<strong>Settings → Hardware</strong> (see the Operating Manual,
-<em>Tapping the case</em>).</p></li>
-</ol>
-<p>The enclosure’s speaker, microSD slot and buttons are on its top
-edge, under the case’s top. A <strong>grille</strong> in the top lets
-the sound out, and three small holes above the buttons let you press
-<strong>PWR</strong>, <strong>RESET</strong> and <strong>BOOT</strong>
-with a straightened paperclip. Seen from the front, the holes are, from
-the left: BOOT, RESET, PWR.</p>
-<figure>
-<img src="img/photo-p21.jpg" style="width:65.0%"
-alt="Rouse on the Waveshare board" />
-<figcaption aria-hidden="true">Rouse on the Waveshare board</figcaption>
-</figure>
-<div class="note" data-custom-style="Note">
-<p><strong>A case for the bare Waveshare board</strong> (without
-Waveshare’s enclosure, with a bigger speaker) may come in a future
-version.</p>
-</div>
 </section>
 <section id="troubleshooting-the-build" class="level1">
 <h1>Troubleshooting the build</h1>
@@ -849,6 +1199,9 @@ the left switch.</p>
 <p><strong>The snooze bar only works at one end.</strong> A jumper
 between the switches is loose or goes to the wrong pin; each jumper
 joins matching pins (top to top, bottom to bottom).</p>
+<p><strong>A snooze bar clip broke.</strong> Reprint the bar from the
+current files: its clips are thicker and rounded at the base. PETG is
+tougher still. Press the bar in straight, near the clips.</p>
 <p><strong>No battery level.</strong> Check the battery is plugged into
 <strong>BAT</strong> and the polarity is right. A completely empty
 battery may take a while to show up after charging starts.</p>

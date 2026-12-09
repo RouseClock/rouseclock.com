@@ -12,11 +12,11 @@
 <meta name="theme-color" content="#2E3138">
 <link rel="icon" type="image/png" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="site.css?v=2.0.1">
+<link rel="stylesheet" href="site.css?v=2.1.0">
 </head>
 <body>
 
-<a class="banner" href="whats-new/">Rouse 2.0 is here: radio, weather, a photo carousel and your clock on your phone. <b>See what's new →</b></a>
+<a class="banner" href="whats-new/">Rouse 2.1 is here: screen off at night, Bass and Treble, and the new Rouse Plus case. <b>See what's new →</b></a>
 <header class="top">
   <div class="bar">
     <a class="brand" href="./" aria-label="Rouse home"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>Rouse</span></a>
@@ -43,7 +43,7 @@
         <a class="btn" href="#build">How to build one</a>
         <a class="btn ghost" href="manual/">Read the manual</a>
       </div>
-      <p class="fine">Free firmware for three popular ESP32 display boards · version 2.0.1</p>
+      <p class="fine">Free firmware for four popular ESP32 display boards · version 2.1.0</p>
     </div>
     <figure class="hero-photo">
       <img src="img/hero.jpg" width="1077" height="919" alt="A Rouse clock on a nightstand, seen from a slight angle: dark case, orange snooze bar on top, the time 4:31 on the screen with the date and weather below it">
@@ -63,7 +63,7 @@
       <h2>See it in action</h2>
       <p>A minute with Rouse 2.0: the alarm going off in the dark and the snooze bar, then internet radio, the weather,
         your photos and sleep sounds, running it all from your phone, and how it goes together.</p>
-      <p>It runs on three ESP32 display boards, and the firmware, case files and build guide are free.</p>
+      <p>It runs on four ESP32 display boards, and the firmware, case files and build guide are free.</p>
       <div class="cta"><a class="btn" href="#build">How to build one</a></div>
     </div>
   </div>
@@ -159,23 +159,33 @@
     <p class="intro">You need a display board, a 3D printer (or a friend with one) and about an hour. The Build Guide walks through every step with photos.</p>
 
     <h3 class="sub">1 · Pick a board</h3>
-    <p class="intro">Rouse runs on these three boards only. Other boards won't work unless they're the same model.</p>
-    <div class="grid3 boards">
+    <p class="intro">Rouse runs on these four boards only. Other boards won't work unless they're the same model.</p>
+    <div class="grid3 boards four">
       <article>
-        <p class="tag">Recommended</p>
+        <p class="tag">Easiest first build</p>
         <h4>Freenove FNK0104N</h4>
-        <p>ESP32-S3, 3.5" IPS screen with glass touch, a real sound chip, internet radio and a battery connector. Holds up to 64 photos.</p>
-        <p><a href="https://www.amazon.com/dp/B0H1VHJHS4?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0H1VHJHS4" data-goatcounter-title="Freenove">See it on Amazon →</a></p>
+        <p>ESP32-S3, 3.5" IPS screen with glass touch, a real sound chip, internet radio, a snooze bar and a battery connector. Fits the Compact or the Plus case. Holds up to 64 photos.</p>
+        <p><a href="https://www.amazon.com/dp/B0H1VHJHS4?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0H1VHJHS4" data-goatcounter-title="Freenove
+ESP32-S3 Display 3.5” (FNK0104N)">See it on Amazon →</a></p>
+      </article>
+      <article>
+        <p class="tag">Best sound</p>
+        <h4>Waveshare ESP32-S3-Touch-LCD-3.5 (bare board)</h4>
+        <p>ESP32-S3, 3.5" IPS glass touch screen, a real sound chip and internet radio. In the Plus case with the large speaker it sounds the best of all. Its motion sensor lets you tap the case to snooze. Holds up to 64 photos.</p>
+        <p><a href="https://www.amazon.com/dp/B0F5HG2417?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0F5HG2417" data-goatcounter-title="Waveshare
+ESP32-S3-Touch-LCD-3.5 (bare board)">See it on Amazon →</a></p>
       </article>
       <article>
         <h4>Waveshare ESP32-S3-Touch-LCD-3.5-C</h4>
-        <p>ESP32-S3, 3.5" IPS glass touch screen, a real sound chip and internet radio. Waveshare's own enclosure drops into its own Rouse case, with nothing to wire: its motion sensor lets you tap the case to snooze. Holds up to 64 photos.</p>
-        <p><a href="https://www.amazon.com/dp/B0F9W5JM2M?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0F9W5JM2M" data-goatcounter-title="Waveshare">See it on Amazon →</a></p>
+        <p>The same board in Waveshare's own enclosure. It drops into the Compact or Plus case and works as it comes, with its own speaker and nothing to wire; you can add a speaker and battery. Tap the case to snooze. Holds up to 64 photos.</p>
+        <p><a href="https://www.amazon.com/dp/B0F9W5JM2M?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0F9W5JM2M" data-goatcounter-title="Waveshare
+ESP32-S3-Touch-LCD-3.5-C (in Waveshare’s enclosure)">See it on Amazon →</a></p>
       </article>
       <article>
         <h4>"CYD" E32R35T</h4>
-        <p>The low-cost classic ESP32 3.5" board with a pressure-sensitive screen (a stylus works best; the case can hold one). Simple sound, no internet radio, up to 3 photos. Great value; choose a Freenove or Waveshare for quiet alarms.</p>
-        <p><a href="https://www.amazon.com/dp/B0D93MBWC2?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0D93MBWC2" data-goatcounter-title="CYD">See it on Amazon →</a></p>
+        <p>The low-cost classic ESP32 3.5" board with a pressure-sensitive screen (a stylus works best; the case can hold one). Best in the Compact case. Simple sound, no internet radio, up to 3 photos. Great value; choose a Freenove or Waveshare for quiet alarms.</p>
+        <p><a href="https://www.amazon.com/dp/B0D93MBWC2?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/B0D93MBWC2" data-goatcounter-title="CYD:
+Hosyond 3.5” ESP32 touch screen (E32R35T)">See it on Amazon →</a></p>
       </article>
     </div>
     <p><a href="https://www.amazon.com/shop/tuscanygroup?tag=tuscanygroup-20" rel="sponsored noopener" target="_blank" data-goatcounter-click="amazon/home/storefront" data-goatcounter-title="Amazon storefront">Every part for each build, in one place on our Amazon page →</a></p>
@@ -183,11 +193,11 @@
 
     <ol class="steps">
       <li><h3>2 · Print the case</h3>
-        <p>Four parts: body, bezel with the name, accent ring and snooze bar. A ready-to-print Bambu Studio project and STL files are on the downloads page and <a href="https://makerworld.com/en/models/3559183-rouse-bedside-alarm-clock-for-3-5-esp32-screens" target="_blank" rel="noopener">on MakerWorld</a>.</p></li>
+        <p>Two cases: the <b>Compact</b> for a bedside alarm clock, or the deeper <b>Rouse Plus</b>, with room for a large cone speaker and a 3000 mAh battery. Its speaker faces down into a sound pocket under the case, open only at the front, so music and the radio sound fuller and carry across the room. Each is a back, a bezel with the name, an accent ring and a snooze bar. Ready-to-print Bambu Studio projects and STL files are on the downloads page and <a href="https://makerworld.com/en/models/3559183-rouse-bedside-alarm-clock-for-3-5-esp32-screens" target="_blank" rel="noopener">on MakerWorld</a>.</p></li>
       <li><h3>3 · Install the firmware</h3>
         <p>Plug the board into a computer and click Install on the <a href="flasher/">web installer</a> in Chrome or Edge. It takes less than a minute; nothing to download.</p></li>
       <li><h3>4 · Assemble and connect</h3>
-        <p>Add the snooze switches, speaker and (optional) battery (the Waveshare needs no wiring at all), close the case with two screws, and join the clock to your WiFi from your phone.</p></li>
+        <p>Add the snooze switches, speaker and (optional) battery (the Waveshare boards need no snooze wiring), close the case with two screws, and join the clock to your WiFi from your phone.</p></li>
     </ol>
     <div class="cta center">
       <a class="btn" href="build-guide/">Open the Build Guide</a>
@@ -198,11 +208,12 @@
 
 <section class="parts">
   <div class="wrap split">
-    <figure><img src="img/parts.jpg" width="1078" height="772" loading="lazy" alt="The printed case parts laid out: case body, bezel with the Rouse name, orange band ring and snooze bar"></figure>
+    <figure><img src="img/family.jpg" width="1400" height="1050" loading="lazy" alt="Three Rouse clocks side by side on a wooden shelf: a Compact with a white snooze bar, and two deeper Rouse Plus clocks, one with an orange snooze bar"></figure>
     <div>
       <h2>Designed to print</h2>
-      <p>The parts print with supports in just two small spots, already marked in the Bambu Studio project. Two colors or one: the name can be inlaid or engraved.
-        Three body versions: with the snooze bar and a stylus holder, with the snooze bar only, or plain.</p>
+      <p>Supports go only under the snooze bar opening, already marked in the Bambu Studio projects along with the print settings. Two colors or one: the name can be inlaid or engraved.
+        The Compact is 58 mm deep and takes a small speaker; the Rouse Plus has a rounded base and takes the large speaker, or a small one on an adapter.
+        Backs come with or without the snooze bar opening, and every board has its own bezel.</p>
       <p><a href="downloads/#case">Get the print files →</a> &nbsp;·&nbsp; <a href="https://makerworld.com/en/models/3559183-rouse-bedside-alarm-clock-for-3-5-esp32-screens" target="_blank" rel="noopener">Print it from MakerWorld →</a></p>
     </div>
   </div>
