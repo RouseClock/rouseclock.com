@@ -1,20 +1,20 @@
 {
- "version": "2.1.0",
- "notes": "screen off at night, Bass and Treble, day-first dates, snooze status on the web page, and clearer radio errors",
+ "version": "2.2.0",
+ "notes": "the BBC and other AAC and HLS stations, the time without internet, and station reordering",
  "important": "",
- "whatsNew": "https://rouseclock.com/whats-new/#v2-1-0",
+ "whatsNew": "https://rouseclock.com/whats-new/#v2-2-0",
  "files": {
   "CYD": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-CYD-app-flash-at-0x10000.bin",
-   "size": 1769280
+   "url": "https://rouseclock.com/downloads/Rouse-2.2.0-CYD-app-flash-at-0x10000.bin",
+   "size": 1739776
   },
   "Freenove35": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-Freenove35-app-flash-at-0x10000.bin",
-   "size": 1835360
+   "url": "https://rouseclock.com/downloads/Rouse-2.2.0-Freenove35-app-flash-at-0x10000.bin",
+   "size": 1929104
   },
   "Waveshare35": {
-   "url": "https://rouseclock.com/downloads/Rouse-2.1.0-Waveshare35-app-flash-at-0x10000.bin",
-   "size": 1828528
+   "url": "https://rouseclock.com/downloads/Rouse-2.2.0-Waveshare35-app-flash-at-0x10000.bin",
+   "size": 1923216
   }
  }
 }

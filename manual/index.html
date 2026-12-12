@@ -93,7 +93,7 @@ th { background: var(--wash); font-weight: 600; }
 <div class="wrap">
 <nav id="toc" aria-label="Contents">
   <a class="brand" href="../"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="#2E3138" stroke-width="7" stroke-linecap="round"/></svg>Rouse</a>
-  <p class="which">Rouse Operating Manual<br>Firmware 2.1.0</p>
+  <p class="which">Rouse Operating Manual<br>Firmware 2.2.0</p>
   <button class="menu-btn" onclick="this.parentNode.classList.toggle('open')">Contents</button>
 <ul>
 <li><a href="#meet-rouse" id="toc-meet-rouse">Meet Rouse</a>
@@ -195,7 +195,7 @@ id="toc-specifications">Specifications</a></li>
   <svg class="cover-mark" viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="6" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="6" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="#2E3138" stroke-width="6" stroke-linecap="round"/></svg>
   <h1>Rouse Operating Manual</h1>
   <p class="subtitle">The connected bedside station</p>
-  <p class="ver">For Rouse firmware 2.1.0 · December 2026</p>
+  <p class="ver">For Rouse firmware 2.2.0 · December 2026</p>
 </header>
 <div class="print-toc"><h2>Contents</h2>
 <ul>
@@ -485,9 +485,11 @@ across the top</figcaption>
 <strong>Clock</strong>, <strong>Radio</strong>, <strong>Weather</strong>
 or <strong>Carousel</strong> (see <a href="#the-views">The views</a>).
 The one showing now is underlined. The CYD has no Radio.</li>
-<li><strong>Alarms list.</strong> Tap an alarm to turn it on or off. If
-you have more than four alarms, <strong>1/2</strong> shows the next
-page.</li>
+<li><strong>Alarms list.</strong> Tap an alarm, then tap it again within
+3 seconds to turn it on or off: the first tap shows <em>Tap again to
+turn on</em> (or <em>off</em>) on its row, so a brush against the screen
+can’t change an alarm by mistake. If you have more than four alarms,
+<strong>1/2</strong> shows the next page.</li>
 <li><strong>Brightness.</strong> <strong>−</strong> and
 <strong>+</strong> change the brightness for the current mode (day or
 night).</li>
@@ -1059,9 +1061,10 @@ left</strong>, <strong>Bottom strip</strong>, <strong>Photo
 corner</strong> (small time, made for photos) and
 <strong>Centered</strong> (time only, with one small line).</li>
 <li><strong>Time.</strong> The font (Modern, Light, Serif, Bold,
-Rounded, LED Segments, Tech), its size, whether the colon blinks, and
-for LED Segments whether the unlit segments show faintly. The time
-shrinks automatically if it doesn’t fit.</li>
+Rounded, LED Segments, Tech; the CYD has all but Rounded and Tech), its
+size, whether the colon blinks, and for LED Segments whether the unlit
+segments show faintly. The time shrinks automatically if it doesn’t
+fit.</li>
 <li><strong>Date format.</strong> From <em>Thursday, October 15</em> to
 <em>10/15/2026</em>.</li>
 <li><strong>Colors.</strong> The time, the accent color (AM/PM, icons
@@ -1236,17 +1239,22 @@ ones</figcaption>
 </figure>
 <p><strong>Finding a station.</strong> Under <strong>Radio → Find a
 station</strong>, type a station’s call letters, name, city or style
-(<em>KCUR</em>, <em>jazz</em>, <em>70s rock</em>) and tap
-<strong>Search</strong>. <strong>Where</strong> narrows it to a country;
-it starts on yours. Several words narrow the search down. In the
-results:</p>
+(<em>KCUR</em>, <em>BBC</em>, <em>jazz</em>, <em>70s rock</em>) and tap
+<strong>Search</strong>. Several words narrow the search down. Stations
+in the country under <strong>Where</strong> (it starts on yours) come
+first, then stations with the same name in other countries, so
+<em>BBC</em> finds the BBC. In the results:</p>
 <ul>
+<li>Each station shows its format and bitrate, for example <em>MP3 128
+kbps</em> or <em>AAC+ HLS 96 kbps</em>. Rouse plays MP3 and AAC
+stations, including HLS ones such as the BBC’s; the few in other formats
+are marked.</li>
 <li><strong>▶ Here</strong> plays the station on your phone so you can
-try it.</li>
+try it. Your phone’s browser may not play every station that the clock
+does.</li>
 <li><strong>Add</strong> saves it to <strong>My stations</strong>.</li>
-<li>Stations Rouse can’t play are marked. Rouse plays MP3 stations,
-which most are; some use other formats (AAC or HLS) that it doesn’t
-support yet.</li>
+<li><strong>Show 40 more</strong>, at the bottom, when there are more
+results.</li>
 <li>The <strong>×</strong> in the search box, or <strong>Clear</strong>,
 empties the search.</li>
 </ul>
@@ -1257,9 +1265,13 @@ website for its stream address (it often ends in <em>.mp3</em>,
 address</strong>: give it a name, paste the address, try it with
 <strong>▶ Here</strong>, and tap <strong>Add station</strong>.</p>
 <p><strong>My stations</strong> lists your saved stations. <strong>▶
-Here</strong> plays one on your phone; <strong>Delete</strong> removes
-it. Alarms and sleep sounds that used a deleted station switch to their
-backup sound or pink noise.</p>
+Here</strong> plays one on your phone; <strong>↑</strong> and
+<strong>↓</strong> change the order, which the clock’s Radio screen
+follows; <strong>Delete</strong> removes it. While a station plays on
+the clock, its format shows on the clock’s Radio screen and on the
+<strong>Home</strong> tab (for example <em>AAC 96 kbps</em>). Alarms and
+sleep sounds that used a deleted station switch to their backup sound or
+pink noise.</p>
 <p><strong>Waking up to a station.</strong> In the alarm editor, pick
 the station as the <strong>Sound</strong>. A <strong>Backup
 sound</strong> setting appears: the built-in sound to play if the
@@ -1295,6 +1307,19 @@ server</strong> are for unusual setups; leave them alone.)</li>
 </ul>
 <p>The clock sets its own time over the internet. It keeps time through
 short WiFi outages.</p>
+<p><strong>Clock’s time</strong> shows the clock’s time and where it
+came from: the internet, a phone or computer, the clock chip
+(Waveshare), or kept through a restart. <strong>Set from this
+device</strong> gives the clock your phone’s or computer’s time.</p>
+<p><strong>Without the internet.</strong> After a power cut with the
+internet down, the clock doesn’t know the time: it shows <em>--:--</em>
+and alarms wait. Open its web page and the page sets the time from your
+phone or computer by itself (a message says so). With no WiFi at all,
+join the clock’s setup network: its page sets the time too. Once the
+internet is back, the clock goes back to internet time on its own. On
+the Waveshare, the time is also kept in the board’s clock chip, so with
+a battery connected it’s right at once after the clock was switched
+off.</p>
 </section>
 <section id="weather-1" class="level2">
 <h2>Weather</h2>
@@ -1420,6 +1445,9 @@ screen, then <strong>Network &amp; tools</strong>) shows its address and
 signal, and can give it a <strong>fixed address</strong>, which avoids
 trouble on some routers and keeps the same address for a bookmark.</p>
 <ul>
+<li><strong>Turning the fixed address off</strong> changes the clock’s
+address, so the screen asks you to tap <strong>Apply</strong> a second
+time to confirm.</li>
 <li><strong>A fixed address belongs to one WiFi network.</strong> Each
 saved network has its own, because each network numbers its devices its
 own way. If you add a second network and want a fixed address on it too,
@@ -1620,9 +1648,10 @@ the <strong>RESET</strong> hole on the back. Your settings are kept.</p>
 <p><strong>Something isn’t working right.</strong> <strong>Settings →
 Diagnostics log</strong> shows what the clock has been doing. It keeps
 the last lines from the previous few runs too, through restarts and
-power cuts, so you can see what happened before the clock restarted.
-<strong>Copy log</strong> copies it so you can send it along when asking
-for help.</p>
+power cuts (it saves them every 10 minutes, so after a power cut or the
+reset button the last few minutes may be missing), so you can see what
+happened before the clock restarted. <strong>Copy log</strong> copies it
+so you can send it along when asking for help.</p>
 <p><strong>The clock says it’s on WiFi, but there’s no time, weather or
 radio.</strong> The clock checks every two minutes that the internet
 answers, and writes to the log when it doesn’t. The most common cause is

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Third-party notices · Rouse</title><meta name="theme-color" content="#2E3138">
-<link rel="icon" type="image/png" href="../img/icon.png"><link rel="stylesheet" href="../site.css?v=2.1.0"></head>
+<link rel="icon" type="image/png" href="../img/icon.png"><link rel="stylesheet" href="../site.css?v=2.2.0"></head>
 <body>
 <header class="top"><div class="bar"><a class="brand" href="../" aria-label="Rouse home"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M18.3 44.6 A46 46 0 0 1 101.7 44.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M29.2 49.6 A34 34 0 0 1 90.8 49.6" fill="none" stroke="#E89234" stroke-width="7" stroke-linecap="round"/><path d="M40 64 A20 20 0 0 1 80 64 Z" fill="#E89234"/><line x1="10" y1="72" x2="110" y2="72" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg><span>Rouse</span></a>
 <nav aria-label="Main"><a href="../#features">Features</a><a href="../#build">Build one</a><a href="../manual/">Manual</a>
@@ -73,6 +73,17 @@ Waveshare and Freenove builds</td>
 github.com/chmorgan/libhelix-mp3</td>
 <td>Arduino core</td>
 </tr>
+<tr class="odd">
+<td>Helix AAC decoder (RealNetworks, via earlephilhower/ESP8266Audio's
+libhelix-aac): AAC and HLS internet radio on the Waveshare and Freenove
+builds (from 2.2)</td>
+<td>commit 0c7c67a</td>
+<td>RealNetworks Public Source License 1.0 (RPSL); one change:
+<code>aaccommon.h</code> also builds outside Arduino (desktop tests).
+The complete source as used: <a
+href="helix-aac-source.zip">helix-aac-source.zip</a></td>
+<td><code>firmware/Rouse/src/aac/</code></td>
+</tr>
 </tbody>
 </table>
 <h2
@@ -136,6 +147,27 @@ the web flasher (loaded from a CDN, not shipped)</h2>
 <tr class="odd">
 <td>ESP Web Tools (ESPHome / Open Home Foundation)</td>
 <td>10.1.0</td>
+<td>Apache-2.0</td>
+</tr>
+</tbody>
+</table>
+<h2
+id="used-by-the-clocks-web-page-loaded-from-a-cdn-when-needed-not-shipped">Used
+by the clock's web page (loaded from a CDN when needed, not
+shipped)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Version</th>
+<th>License</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>hls.js (video-dev): plays HLS stations with ▶ Here in browsers that
+can't play them on their own (from 2.2)</td>
+<td>1.x</td>
 <td>Apache-2.0</td>
 </tr>
 </tbody>
